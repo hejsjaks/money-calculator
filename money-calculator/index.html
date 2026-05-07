@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>생활비 계산기</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 500px;
+            margin: 50px auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .item {
+            margin-bottom: 20px;
+            border: 1px solid #ddd;
+            padding: 15px;
+            border-radius: 4px;
+        }
+        .item-header {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+        input {
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        .item-name-input {
+            flex: 1;
+            width: 100%;
+        }
+        .item-amount-input {
+            width: 150px;
+        }
+        button {
+            padding: 8px 12px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #f0f0f0;
+            border-radius: 4px;
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>생활비 계산기</h1>
+        
+        <h2>수입</h2>
+        <div class="item">
+            <div class="item-header">
+                <input type="text" class="item-name-input" placeholder="수입 이름을 적어라">
+                <input type="text" class="item-amount-input" placeholder="금액" oninput="formatNumber(this)">
+                <button onclick="addIncome(this)">추가</button>
+            </div>
+            <div id="incomeList"></div>
+        </div>
+        
+        <h2>지출</h2>
+        <div class="item">
+            <div class="item-header">
+                <input type="text" class="item-name-input" placeholder="지출 이름을 적어라">
+                <input type="text" class="item-amount-input" placeholder="금액" oninput="formatNumber(this)">
+                <button onclick="addExpense(this)">추가</button>
+            </div>
+            <div id="expenseList"></div>
+        </div>
+
+        <div class="result">
+            <p>총 수입: <strong id="totalIncome">0원</strong></p>
+            <p>총 지출: <strong id="totalExpense">0원</strong></p>
+            <p>남은 생활비: <strong id="remaining">0원</strong></p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
